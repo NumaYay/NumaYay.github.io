@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Numa Begum portfolio</title>
-<meta name="claude:search" content="A personal portfolio website for a data analyst. A light pink and orange design with a bar chart logo, a carousel of featured Tableau dashboards, an about section, highlight badges, an experience timeline, skills, blog post previews and contact links. Like a personal homepage, online CV or data viz portfolio.">
+<meta name="claude:search" content="A personal portfolio website for a data analyst. A light pink and orange design with a bar chart logo, a carousel of featured Tableau dashboards, scroll animations with a self-drawing hero chart, count-up numbers and a pinned sideways dashboard showcase, an about section, highlight badges, an experience timeline, skills, blog post previews and contact links. Like a personal homepage, online CV or data viz portfolio.">
 <meta name="description" content="Numa Begum, Data Analyst. Tableau and Power BI dashboards, SQL, BigQuery, Alteryx. Portfolio, experience and blog.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -126,10 +126,10 @@ nav .links a:hover{color:var(--ink)}
       <div class="soc"><a class="btn" href="https://www.linkedin.com/in/numabegum/">LinkedIn ↗</a><a class="btn" href="https://public.tableau.com/app/profile/numa.begum">Tableau Public ↗</a></div>
     </div>
     <div class="facts">
-      <div class="fact glass"><strong>59k</strong><span>views across 41 public vizzes</span></div>
-      <div class="fact glass"><strong>828</strong><span>favourites on Tableau Public</span></div>
-      <div class="fact glass"><strong>35</strong><span>blog posts and tutorials</span></div>
-      <div class="fact glass"><strong>262</strong><span>Tableau Public followers</span></div>
+      <div class="fact glass"><strong data-count="59" data-suffix="k">59k</strong><span>views across 41 public vizzes</span></div>
+      <div class="fact glass"><strong data-count="828">828</strong><span>favourites on Tableau Public</span></div>
+      <div class="fact glass"><strong data-count="35">35</strong><span>blog posts and tutorials</span></div>
+      <div class="fact glass"><strong data-count="262">262</strong><span>Tableau Public followers</span></div>
     </div>
   </div>
 </section>
@@ -151,12 +151,24 @@ nav .links a:hover{color:var(--ink)}
 .more small{color:var(--mute);white-space:nowrap}
 @media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.grid,.more{grid-template-columns:minmax(0,1fr)}}
+.grid.hs{display:flex;gap:22px;width:max-content}
+.card[style*="transform"]{transition:border-color .2s}
+.grid.hs .card{width:min(430px,38vw);flex:none}
+.hbar{display:none;height:3px;background:var(--line);border-radius:3px;margin-top:26px;overflow:hidden}
+.hs-on .hbar{display:block}
+.hbar i{display:block;height:100%;background:var(--peach);transform-origin:left;transform:scaleX(0)}
+.hint{display:none;font-size:13px;color:var(--mute);margin-top:10px}
+.hs-on .hint{display:block}
 </style>
 <section id="work" class="band">
   <div class="wrap">
+    <div class="pin" id="workpin">
     <h2>Selected work</h2>
     <p class="lede">Open any dashboard to explore the live, interactive version.</p>
     <div class="grid" id="cards"></div>
+    <div class="hbar"><i id="hprog"></i></div>
+    <p class="hint">Keep scrolling to move through the dashboards</p>
+    </div>
     <div class="more" id="morelist"></div>
     <p class="note" style="margin-top:16px">Plus 23 #MakeoverMonday and #WorkoutWednesday challenge entries. Project blurbs are first drafts to edit; counts from Tableau Public, December 2026.</p>
     <div style="margin-top:20px"><a class="btn" href="https://public.tableau.com/app/profile/numa.begum/vizzes">All vizzes on Tableau Public ↗</a></div>
@@ -385,6 +397,108 @@ document.addEventListener('click', e => {
 });
 document.getElementById('vizclose').addEventListener('click', () => dlg.close());
 dlg.addEventListener('close', () => host.replaceChildren());
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+/* Scroll and motion effects. Everything is visible without them: if the libraries fail to load,
+   or the visitor's device asks for reduced motion, the page simply shows as normal. */
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!reduce && window.gsap && window.ScrollTrigger) {
+  gsap.registerPlugin(ScrollTrigger);
+  if (window.SplitText) gsap.registerPlugin(SplitText);
+
+  // 1. Smooth scrolling, kept in sync with the scroll animations
+  if (window.Lenis) {
+    document.documentElement.style.scrollBehavior = 'auto';
+    const lenis = new Lenis({ lerp: 0.09 });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+      const id = a.getAttribute('href'), el = id.length > 1 && document.querySelector(id);
+      if (el) { e.preventDefault(); lenis.scrollTo(el, { offset: -70 }); }
+    }));
+  }
+
+  // wrap the two hero columns so scroll parallax and the intro animation don't fight
+  const intro = document.querySelector('.intro'), carCol = document.querySelector('.hero .wrap > div:last-child');
+  const introWrap = document.createElement('div'); intro.parentNode.insertBefore(introWrap, intro); introWrap.appendChild(intro);
+
+  // 2. Hero intro: card, photo, name letter by letter, then the rest
+  const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+  tl.from(intro, { y: 30, autoAlpha: 0, duration: .8 })
+    .from('.intro .me', { scale: .6, autoAlpha: 0, duration: .7, ease: 'back.out(1.7)' }, '-=.45');
+  if (window.SplitText) {
+    const split = SplitText.create('.intro h1', { type: 'words,chars' });
+    tl.from(split.chars, { yPercent: 90, autoAlpha: 0, stagger: .035, duration: .55 }, '-=.35');
+  } else tl.from('.intro h1', { y: 20, autoAlpha: 0 }, '-=.35');
+  tl.from(['.intro .note', '.intro .tag', '.intro p', '.intro .cta > *'], { y: 16, autoAlpha: 0, stagger: .08, duration: .5 }, '-=.35')
+    .from('.car', { x: 70, autoAlpha: 0, duration: 1 }, .3)
+    .from('#dots', { autoAlpha: 0, duration: .4 }, '-=.3');
+
+  // 3. The background chart draws itself: bars grow, dotted trend line sweeps across, points pop in
+  const svg = document.querySelector('.deco');
+  if (svg) {
+    tl.from('.deco rect', { scaleY: 0, transformOrigin: '50% 100%', stagger: .07, duration: .6, ease: 'power2.out' }, .2);
+    const line = svg.querySelector('polyline');
+    if (line) {
+      const ns = 'http://www.w3.org/2000/svg';
+      const defs = document.createElementNS(ns, 'defs'), cp = document.createElementNS(ns, 'clipPath'), r = document.createElementNS(ns, 'rect');
+      cp.id = 'lineclip'; r.setAttribute('x', 0); r.setAttribute('y', 0); r.setAttribute('height', 400); r.setAttribute('width', 0);
+      cp.appendChild(r); defs.appendChild(cp); svg.prepend(defs); line.setAttribute('clip-path', 'url(#lineclip)');
+      tl.to(r, { attr: { width: 440 }, duration: 1.4, ease: 'power1.inOut' }, .7);
+    }
+    tl.from('.deco circle', { scale: 0, transformOrigin: '50% 50%', stagger: .08, duration: .45, ease: 'back.out(2.2)' }, 1);
+  }
+
+  // 4. Hero parallax as you scroll away: chart drifts, intro lifts and fades, dashboards grow slightly
+  const heroST = { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true };
+  gsap.to('.deco', { yPercent: 30, ease: 'none', scrollTrigger: heroST });
+  gsap.to(introWrap, { y: -70, opacity: .25, ease: 'none', scrollTrigger: { ...heroST } });
+  gsap.to(carCol, { scale: 1.07, y: -40, ease: 'none', scrollTrigger: { ...heroST } });
+
+  // 5. Count-up numbers when the About section comes into view
+  gsap.utils.toArray('[data-count]').forEach(el => {
+    const end = +el.dataset.count, suf = el.dataset.suffix || '', o = { v: 0 };
+    el.textContent = '0' + suf;
+    gsap.to(o, { v: end, duration: 1.8, ease: 'power2.out', onUpdate: () => el.textContent = Math.round(o.v) + suf,
+      scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+  });
+
+  // 6. Staggered reveals as each section scrolls into view
+  const reveal = (sel, o = {}) => {
+    const els = gsap.utils.toArray(sel); if (!els.length) return;
+    gsap.set(els, { autoAlpha: 0, y: o.y ?? 28 });
+    ScrollTrigger.batch(els, { start: 'top 92%', once: true,
+      onEnter: b => gsap.to(b, { autoAlpha: 1, y: 0, duration: .75, stagger: o.stagger ?? .08, ease: 'power3.out', overwrite: true, clearProps: 'transform,opacity,visibility' }) });
+  };
+  ['#about h2', '#highlights h2', '#experience h2', '#skills h2', '#blog h2', '#contact h2'].forEach(s => reveal(s, { y: 22 }));
+  reveal('#about p'); reveal('.soc'); reveal('.fact', { stagger: .1 }); reveal('.badge', { stagger: .07 });
+  reveal('.job', { stagger: .12 }); reveal('.skills li', { y: 12, stagger: .025 }); reveal('.post', { stagger: .1 });
+  reveal('.more a', { y: 12, stagger: .04 }); reveal('.links2 > *', { y: 14, stagger: .06 }); reveal('.lede', { y: 16 });
+
+  // 7. Selected work: on wide screens the section pins and the dashboards slide sideways as you scroll
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 900px)', () => {
+    const grid = document.getElementById('cards'), pin = document.getElementById('workpin');
+    pin.classList.add('hs-on'); grid.classList.add('hs');
+    const dist = () => Math.max(0, grid.scrollWidth - pin.clientWidth);
+    const st = { trigger: pin, start: 'top 90px', end: () => '+=' + dist() * 1.1, scrub: 1, invalidateOnRefresh: true };
+    gsap.to(grid, { x: () => -dist(), ease: 'none', scrollTrigger: { ...st, pin: true, anticipatePin: 1 } });
+    gsap.to('#hprog', { scaleX: 1, ease: 'none', scrollTrigger: { ...st, scrub: true } });
+    reveal(grid.children, { y: 50, stagger: .08 });
+    gsap.from('#work h2', { y: 22, autoAlpha: 0, duration: .7, scrollTrigger: { trigger: pin, start: 'top 85%' } });
+    return () => { pin.classList.remove('hs-on'); grid.classList.remove('hs'); };
+  });
+  mm.add('(max-width: 899px)', () => { reveal('#work h2', { y: 22 }); reveal('#cards .card', { stagger: .1 }); });
+
+  addEventListener('load', () => ScrollTrigger.refresh());
+}
 }
 </script>
 </body>
