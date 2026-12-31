@@ -182,6 +182,21 @@ nav .links a:hover{color:var(--ink)}
 .badge i{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:#ffe6ee;font-style:normal;font-family:Spectral,Georgia,serif;font-size:22px;color:var(--peach)}
 .badge h3{font-size:21px}
 .badge p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.certh{font-size:clamp(24px,2.6vw,30px);margin-top:44px}
+.certs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.cert{display:flex;gap:18px;padding:20px;align-items:flex-start}
+.cimg{flex:none;position:relative;width:76px;height:76px;border-radius:14px;background:#ffe6ee;display:grid;place-items:center;overflow:hidden}
+.cimg span{font-family:Spectral,Georgia,serif;font-size:20px;color:var(--peach);font-weight:600}
+.cimg span.long{font-size:15px}
+.cimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.cert h4{margin:0;font:600 17px/1.3 Inter,system-ui,sans-serif}
+.cert .by{font-size:15px;margin-top:2px}
+.cert .cd{font-size:14px;color:var(--mute);margin-top:2px}
+.cbtn{display:inline-flex;align-items:center;min-height:38px;margin-top:10px;padding:0 16px;border:1.5px solid var(--ink);border-radius:999px;font-weight:600;font-size:14px;text-decoration:none}
+.cbtn:hover{border-color:var(--peach);color:var(--peach)}
+.csk{font-size:14px;margin-top:10px;color:var(--mute)}
+.csk b{color:var(--ink);font-weight:600}
+@media(max-width:700px){.certs{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.badges{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.badges{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -189,6 +204,8 @@ nav .links a:hover{color:var(--ink)}
   <div class="wrap">
     <h2>Highlights</h2>
     <div class="badges" id="badges"></div>
+    <h3 class="certh">Licences & certifications</h3>
+    <div class="certs" id="certs"></div>
   </div>
 </section>
 
@@ -359,12 +376,21 @@ const more = [
   ['London Bus Routes | Distance of Your Route','LondonBusRoutesFindTheDistanceofYourBusRoute/Dashboard1',628]
 ];
 const badges = [
-  ['T','Tableau Certified Data Analyst','Certified in Tableau, verified on Credly.'],
-  ['A','Alteryx Designer Advanced','Advanced certification in Alteryx Designer, verified on Credly.'],
-  ['M','Microsoft Power BI Data Analyst Associate','Microsoft certification for Power BI modelling, DAX and reporting.'],
-  ['S','Dashboards used by Salesforce','Led a team building a dashboard suite Salesforce uses to demo Tableau to industry specialists.'],
-  ['32','32 hours saved a year','Automated a quarterly HR KPI report in Power BI with DAX.'],
-  ['600','600 employees trained','Designed and delivered Tableau and data literacy training across Virgin Media O2.']
+  ['600','600 employees trained','Designed and delivered Tableau and data literacy training across Virgin Media O2.'],
+  ['32','32 hours saved a year','Automated quarterly HR KPI reports in Power BI at Red Bull.'],
+  ['4','4 major clients','Delivered data solutions for Red Bull, Virgin Media O2, Cordavis (CVS Health) and the University of Glasgow.']
+];
+const certs = [
+  {n:'Alteryx Designer Advanced', by:'Alteryx', d:'Issued Jul 2024 · Expired Jul 2026', m:'A', skills:'Alteryx, Data Preparation',
+   img:'https://images.credly.com/size/220x220/images/de878f56-515d-40e5-b102-e667192c6f08/Certification_Designer_Advanced.png',
+   url:'https://www.credly.com/badges/ef5283be-bf1f-4dcd-813a-3b17c621414a/public_url'},
+  {n:'Alteryx Designer Core', by:'Alteryx', d:'Issued Sep 2023 · Expired Jul 2026', m:'A', skills:'Alteryx, Data Preparation',
+   img:'https://images.credly.com/size/220x220/images/14744318-8d6a-49c3-971d-6a4a0f524925/Certification_Designer_Core.png',
+   url:'https://www.credly.com/badges/1e2c42a4-f75d-4cd4-b661-a156f24ef270/public_url'},
+  {n:'Tableau Certified Data Analyst', by:'Tableau', d:'Issued Nov 2023 · Expired Nov 2025', m:'T', skills:'Tableau, Data Visualization',
+   img:'https://images.credly.com/size/220x220/images/58b06a5f-aee6-4a11-ac53-da36d5f70e8e/image.png',
+   url:'https://www.credly.com/badges/967ae3af-0f3c-46c3-9156-158aaf74ca5c/public_url'},
+  {n:'Power BI Data Analyst Associate', by:'Microsoft', d:'', m:'PL-300', skills:'Power BI, DAX, Data Modelling', img:'', url:''}
 ];
 const skills = [
   ['Visualisation',['Tableau','Power BI','Dashboard design','Storytelling']],
@@ -410,6 +436,7 @@ mark();
 document.getElementById('cards').innerHTML = featured.map((p, i) => `<a class="card glass" href="${esc(vizUrl(p))}" data-i="${i}"><div class="thumb">${pic(p)}</div><div class="body"><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><div class="meta"><b>${fmt(p.v)}</b> views · ${p.f} favourites</div></div></a>`).join('');
 document.getElementById('morelist').innerHTML = more.map(([t, path, v]) => `<a href="${esc(`${T}/app/profile/numa.begum/viz/${path}`)}"><span>${esc(t)}</span><small>${fmt(v)} views</small></a>`).join('');
 document.getElementById('badges').innerHTML = badges.map(([i, h, p]) => `<div class="badge glass"><i>${esc(i)}</i><div><h3>${esc(h)}</h3><p>${esc(p)}</p></div></div>`).join('');
+document.getElementById('certs').innerHTML = certs.map(c => `<div class="cert glass"><div class="cimg"><span${c.m.length > 2 ? ' class="long"' : ''}>${esc(c.m)}</span>${c.img ? `<img src="${esc(c.img)}" alt="${esc(c.n)} badge" loading="lazy" onerror="this.remove()">` : ''}</div><div class="cbody"><h4>${esc(c.n)}</h4><div class="by">${esc(c.by)}</div>${c.d ? `<div class="cd">${esc(c.d)}</div>` : ''}${c.url ? `<a class="cbtn" href="${esc(c.url)}">Show credential ↗</a>` : ''}<div class="csk"><b>Skills:</b> ${esc(c.skills)}</div></div></div>`).join('');
 document.getElementById('skillgrid').innerHTML = skills.map(([h, l]) => `<div><h3>${esc(h)}</h3><ul>${l.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
 document.getElementById('posts').innerHTML = posts.map(([tag, d, h, p, slug]) => `<a class="post glass" href="https://www.thedataschool.co.uk/numa-begum/${esc(slug)}/"><div class="t">${esc(tag)} · ${esc(d)}</div><h3>${esc(h)}</h3><p>${esc(p)}</p><span>Read now →</span></a>`).join('');
 
@@ -517,7 +544,7 @@ if (!reduce && window.gsap && window.ScrollTrigger) {
       onEnter: b => gsap.to(b, { autoAlpha: 1, y: 0, duration: .75, stagger: o.stagger ?? .08, ease: 'power3.out', overwrite: true, clearProps: 'transform,opacity,visibility' }) });
   };
   ['#about h2', '#highlights h2', '#experience h2', '#skills h2', '#blog h2', '#contact h2'].forEach(s => reveal(s, { y: 22 }));
-  reveal('#about p'); reveal('.soc'); reveal('.fact', { stagger: .1 }); reveal('.badge', { stagger: .07 });
+  reveal('#about p'); reveal('.soc'); reveal('.fact', { stagger: .1 }); reveal('.badge', { stagger: .07 }); reveal('.certh', { y: 16 }); reveal('.cert', { stagger: .08 });
   reveal('.job', { stagger: .12 }); reveal('.client', { y: 18, stagger: .08 }); reveal('.skills li', { y: 12, stagger: .025 }); reveal('.post', { stagger: .1 });
   reveal('.more a', { y: 12, stagger: .04 }); reveal('.links2 > *', { y: 14, stagger: .06 }); reveal('.lede', { y: 16 });
 
