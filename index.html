@@ -47,14 +47,15 @@ a{color:inherit}
 nav{position:sticky;top:0;z-index:5;background:rgba(255,246,248,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
 nav .wrap{display:flex;align-items:center;gap:22px;min-height:62px}
 .brand{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none;font-family:Spectral,Georgia,serif;font-weight:600;font-size:20px}
-.brand svg{width:30px;height:30px}
+.brand svg{width:36px;height:35px;overflow:visible}
+.brand{white-space:nowrap}@media(max-width:480px){.brand svg{width:30px;height:29px}}
 nav .links{display:flex;gap:22px;overflow-x:auto}
 nav .links a{text-decoration:none;font-size:15px;color:var(--mute);padding:10px 0;white-space:nowrap}
 nav .links a:hover{color:var(--ink)}
 @media(max-width:640px){nav .links a:nth-child(n+3):not(:last-child){display:none}}
 </style>
 <nav aria-label="Main"><div class="wrap">
-  <a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="22" width="8" height="14" rx="2" fill="#ff8fb1"/><rect x="16" y="14" width="8" height="22" rx="2" fill="#ff8fb1"/><rect x="28" y="6" width="8" height="30" rx="2" fill="#e8541c"/><polyline points="8,16 20,9 32,2" fill="none" stroke="#2a1420" stroke-width="2"/><circle cx="32" cy="2.5" r="2.5" fill="#2a1420"/></svg>Numa Begum</a>
+  <a class="brand" href="#top"><svg viewBox="-55 -48 112 108" aria-hidden="true"><defs><clipPath id="nbpal"><path d="M-50,5 C-50,-30 -15,-45 15,-42 C45,-39 58,-15 52,8 C48,24 32,22 26,32 C20,44 30,50 16,52 C-20,58 -50,38 -50,5 Z"/></clipPath></defs><path d="M-50,5 C-50,-30 -15,-45 15,-42 C45,-39 58,-15 52,8 C48,24 32,22 26,32 C20,44 30,50 16,52 C-20,58 -50,38 -50,5 Z" fill="#f5cdd9" transform="translate(2,3)"/><path d="M-50,5 C-50,-30 -15,-45 15,-42 C45,-39 58,-15 52,8 C48,24 32,22 26,32 C20,44 30,50 16,52 C-20,58 -50,38 -50,5 Z" fill="#fff" stroke="#e8a3b8" stroke-width="2.5"/><path d="M-44,8 C-44,-24 -14,-37 14,-35" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/><g clip-path="url(#nbpal)" stroke="#f7dbe4" stroke-width="1"><line x1="-30" y1="-50" x2="-30" y2="60"/><line x1="-10" y1="-50" x2="-10" y2="60"/><line x1="10" y1="-50" x2="10" y2="60"/><line x1="30" y1="-50" x2="30" y2="60"/><line x1="-60" y1="-24" x2="60" y2="-24"/><line x1="-60" y1="-8" x2="60" y2="-8"/><line x1="-60" y1="8" x2="60" y2="8"/></g><circle cx="-24" cy="0" r="10" fill="#ffc2a3" fill-opacity=".85" stroke="#f0a07c" stroke-width="1.5" stroke-opacity=".8"/><circle cx="-9" cy="-9" r="12" fill="#ff8fb1" fill-opacity=".75" stroke="#ee6f98" stroke-width="1.5" stroke-opacity=".8"/><circle cx="10" cy="-17" r="14.5" fill="#e8541c" fill-opacity=".7" stroke="#c94512" stroke-width="1.5" stroke-opacity=".8"/><circle cx="29" cy="-7" r="11" fill="#2a1420" fill-opacity=".8" stroke="#2a1420" stroke-width="1.5" stroke-opacity=".6"/><circle cx="-16" cy="26" r="10" fill="#fff0f4" stroke="#e8a3b8" stroke-width="2.5"/><path d="M-23,22 A10,10 0 0 1 -9,20" fill="none" stroke="#f5cdd9" stroke-width="2"/></svg>Numa Begum</a>
   <div class="links"><a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#blog">Blog</a><a href="#contact">Contact</a></div>
 </div></nav>
 
@@ -82,9 +83,32 @@ nav .links a:hover{color:var(--ink)}
 .dots button{width:10px;height:10px;border-radius:50%;border:0;background:var(--line);padding:0;cursor:pointer}
 .dots button[aria-current=true]{background:var(--peach);width:26px;border-radius:5px}
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.rain{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.rain i{position:absolute;top:-80px;left:var(--x);animation:fall var(--t) linear var(--d) infinite;will-change:transform}
+.rain i b{display:block;width:var(--s);height:var(--s);border-radius:50%;background:var(--c);border:1.5px solid var(--e);animation:sway var(--w) ease-in-out var(--d) infinite alternate}
+@keyframes fall{0%{transform:translate3d(0,0,0);opacity:0}8%{opacity:var(--o)}88%{opacity:var(--o)}100%{transform:translate3d(0,var(--h,1000px),0);opacity:0}}
+@keyframes sway{from{transform:translateX(calc(var(--sw) * -1))}to{transform:translateX(var(--sw))}}
+@media(prefers-reduced-motion:reduce){.rain{display:none}}
+
 </style>
 <header class="hero band" id="top">
-  <svg class="deco" viewBox="0 0 440 400" aria-hidden="true"><rect x="40" y="340" width="30" height="40" rx="4" fill="#ffc9b3"/><rect x="88" y="310" width="30" height="70" rx="4" fill="#ffc9b3"/><rect x="136" y="325" width="30" height="55" rx="4" fill="#ffc9b3"/><rect x="184" y="285" width="30" height="95" rx="4" fill="#ffc9b3"/><rect x="232" y="260" width="30" height="120" rx="4" fill="#ffc9b3"/><rect x="280" y="280" width="30" height="100" rx="4" fill="#ffc9b3"/><rect x="328" y="230" width="30" height="150" rx="4" fill="#ffc9b3"/><rect x="376" y="200" width="30" height="180" rx="4" fill="#ffc9b3"/><polyline points="60,300 150,270 240,210 330,160 400,110" fill="none" stroke="#e8541c" stroke-width="2" stroke-dasharray="4 6"/><circle cx="60" cy="300" r="9" fill="#ff8fb1"/><circle cx="110" cy="250" r="6" fill="#e8541c"/><circle cx="150" cy="270" r="11" fill="#ff8fb1"/><circle cx="200" cy="190" r="7" fill="#e8541c"/><circle cx="240" cy="210" r="13" fill="#ff8fb1"/><circle cx="290" cy="140" r="8" fill="#e8541c"/><circle cx="330" cy="160" r="10" fill="#ff8fb1"/><circle cx="370" cy="80" r="12" fill="#e8541c"/><circle cx="400" cy="110" r="7" fill="#ff8fb1"/></svg>
+  <svg class="deco" viewBox="0 0 440 400" aria-hidden="true"><defs><clipPath id="decopal"><path d="M-50,5 C-50,-30 -15,-45 15,-42 C45,-39 58,-15 52,8 C48,24 32,22 26,32 C20,44 30,50 16,52 C-20,58 -50,38 -50,5 Z"/></clipPath></defs><g transform="translate(232,196) scale(3.4)"><path class="pal" d="M-50,5 C-50,-30 -15,-45 15,-42 C45,-39 58,-15 52,8 C48,24 32,22 26,32 C20,44 30,50 16,52 C-20,58 -50,38 -50,5 Z" fill="#f5cdd9" transform="translate(1.5,2)"/><path class="pal" d="M-50,5 C-50,-30 -15,-45 15,-42 C45,-39 58,-15 52,8 C48,24 32,22 26,32 C20,44 30,50 16,52 C-20,58 -50,38 -50,5 Z" fill="#fff" stroke="#e8a3b8" stroke-width=".9"/><path class="pal" d="M-44,8 C-44,-24 -14,-37 14,-35" fill="none" stroke="#ffe6ee" stroke-width="1.4" stroke-linecap="round"/><g clip-path="url(#decopal)"><rect x="-35.25" y="-48" width=".5" height="106" fill="#f3c6d4"/><rect x="-20.25" y="-48" width=".5" height="106" fill="#f3c6d4"/><rect x="-5.25" y="-48" width=".5" height="106" fill="#f3c6d4"/><rect x="9.75" y="-48" width=".5" height="106" fill="#f3c6d4"/><rect x="24.75" y="-48" width=".5" height="106" fill="#f3c6d4"/><rect x="39.75" y="-48" width=".5" height="106" fill="#f3c6d4"/><g stroke="#f7dbe4" stroke-width=".4"><line x1="-60" y1="-30" x2="60" y2="-30"/><line x1="-60" y1="-16" x2="60" y2="-16"/><line x1="-60" y1="-2" x2="60" y2="-2"/><line x1="-60" y1="12" x2="60" y2="12"/><line x1="-60" y1="26" x2="60" y2="26"/><line x1="-60" y1="40" x2="60" y2="40"/></g></g><polyline points="-37,10 -27,3 -15,-4 -1,-11 15,-18 32,-12" fill="none" stroke="#e8541c" stroke-width=".7" stroke-dasharray="1.5 2.2"/><circle cx="-37" cy="10" r="5.5" fill="#ffc2a3" fill-opacity="0.85" stroke="#f0a07c" stroke-width=".6" stroke-opacity=".8"/><circle cx="-27" cy="3" r="7.5" fill="#ff8fb1" fill-opacity="0.75" stroke="#ee6f98" stroke-width=".6" stroke-opacity=".8"/><circle cx="-15" cy="-4" r="9" fill="#e8541c" fill-opacity="0.7" stroke="#c94512" stroke-width=".6" stroke-opacity=".8"/><circle cx="-1" cy="-11" r="11" fill="#ff8fb1" fill-opacity="0.75" stroke="#ee6f98" stroke-width=".6" stroke-opacity=".8"/><circle cx="15" cy="-18" r="13" fill="#e8541c" fill-opacity="0.7" stroke="#c94512" stroke-width=".6" stroke-opacity=".8"/><circle cx="32" cy="-12" r="9.5" fill="#2a1420" fill-opacity="0.75" stroke="#2a1420" stroke-width=".6" stroke-opacity=".8"/><circle cx="40" cy="-26" r="6" fill="#ffc2a3" fill-opacity="0.85" stroke="#f0a07c" stroke-width=".6" stroke-opacity=".8"/><circle cx="-16" cy="27" r="9" fill="#fff6f8" stroke="#e8a3b8" stroke-width=".9"/></g></svg>
+  <div class="rain" id="rain" aria-hidden="true"></div>
+  <script>
+  (function(){ // soft falling bubbles in the logo colours
+    var rain=document.getElementById('rain'), hero=rain.parentNode;
+    var cols=[['255,194,163','240,160,124'],['255,143,177','238,111,152'],['232,84,28','201,69,18'],['42,20,32','42,20,32']];
+    var n=innerWidth<700?8:16, r=function(a,b){return a+Math.random()*(b-a)};
+    for(var k=0;k<n;k++){
+      var c=cols[k%4], t=r(16,30), i=document.createElement('i'), b=document.createElement('b'), dark=k%4==3;
+      i.style.cssText='--x:'+r(0,100).toFixed(1)+'%;--t:'+t.toFixed(1)+'s;--d:-'+r(0,t).toFixed(1)+'s;--o:'+(dark?r(.25,.4):r(.45,.75)).toFixed(2)+
+        ';--s:'+Math.round(r(10,44))+'px;--w:'+r(3,6).toFixed(1)+'s;--sw:'+Math.round(r(8,24))+'px;--c:rgba('+c[0]+','+(dark?.45:.4)+');--e:rgba('+c[1]+',.55)';
+      i.appendChild(b); rain.appendChild(i);
+    }
+    var size=function(){rain.style.setProperty('--h',(hero.offsetHeight+160)+'px')};
+    size(); addEventListener('resize',size);
+  })();
+  </script>
   <div class="wrap">
     <div class="intro glass">
       <img class="me" src="headshot.jpg" alt="Numa Begum" width="112" height="112">
@@ -510,14 +534,15 @@ if (!reduce && window.gsap && window.ScrollTrigger) {
   // 3. The background chart draws itself: bars grow, dotted trend line sweeps across, points pop in
   const svg = document.querySelector('.deco');
   if (svg) {
-    tl.from('.deco rect', { scaleY: 0, transformOrigin: '50% 100%', stagger: .07, duration: .6, ease: 'power2.out' }, .2);
+    tl.from('.deco .pal', { autoAlpha: 0, scale: .92, transformOrigin: '50% 50%', duration: .8, ease: 'power2.out' }, .1);
+    tl.from('.deco rect', { scaleY: 0, transformOrigin: '50% 100%', stagger: .06, duration: .6, ease: 'power2.out' }, .4);
     const line = svg.querySelector('polyline');
     if (line) {
       const ns = 'http://www.w3.org/2000/svg';
       const defs = document.createElementNS(ns, 'defs'), cp = document.createElementNS(ns, 'clipPath'), r = document.createElementNS(ns, 'rect');
-      cp.id = 'lineclip'; r.setAttribute('x', 0); r.setAttribute('y', 0); r.setAttribute('height', 400); r.setAttribute('width', 0);
+      cp.id = 'lineclip'; r.setAttribute('x', -60); r.setAttribute('y', -60); r.setAttribute('height', 130); r.setAttribute('width', 0); // the trend line sits in the palette's own units
       cp.appendChild(r); defs.appendChild(cp); svg.prepend(defs); line.setAttribute('clip-path', 'url(#lineclip)');
-      tl.to(r, { attr: { width: 440 }, duration: 1.4, ease: 'power1.inOut' }, .7);
+      tl.to(r, { attr: { width: 120 }, duration: 1.4, ease: 'power1.inOut' }, .7);
     }
     tl.from('.deco circle', { scale: 0, transformOrigin: '50% 50%', stagger: .08, duration: .45, ease: 'back.out(2.2)' }, 1);
   }
