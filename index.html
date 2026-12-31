@@ -120,9 +120,9 @@ nav .links a:hover{color:var(--ink)}
   <div class="wrap">
     <div>
       <h2>Hi, I'm Numa</h2>
-      <p>I love finding the pattern in a messy dataset and turning it into something anyone can read at a glance. That led me to The Data School, where I trained as a consultant in Tableau, Power BI, Alteryx and SQL.</p>
-      <p>Today I'm a Data Analyst at LiveScore Group, building reporting for promotions, CRM, VIP and compliance teams, from the warehouse models through to the finished dashboard.</p>
-      <p>I care about dashboards that are both rigorous and beautiful. Away from the screen you'll find me making art or learning golf.</p>
+      <p>I work where the engineering of data meets the art of showing it. I enjoy the whole journey: shaping raw data with SQL, building the models and pipelines underneath, and designing dashboards people actually want to open.</p>
+      <p>I trained at The Data School and spent two years consulting at The Information Lab, building data solutions for Red Bull, Virgin Media O2, Cordavis (CVS Health) and the University of Glasgow. That meant everything from automated HR and finance reporting to teaching Tableau to 600 employees.</p>
+      <p>Today I'm a Data Analyst at LiveScore Group, building Tableau reporting on BigQuery and Airflow. Outside work I share vizzes and tutorials with the data community, and away from the screen you'll find me making art or learning golf.</p>
       <div class="soc"><a class="btn" href="https://www.linkedin.com/in/numabegum/">LinkedIn ↗</a><a class="btn" href="https://public.tableau.com/app/profile/numa.begum">Tableau Public ↗</a></div>
     </div>
     <div class="facts">
@@ -201,15 +201,20 @@ nav .links a:hover{color:var(--ink)}
 .job ul{margin:0;padding-left:1.1em}
 .job li{margin:5px 0}
 .job li::marker{color:var(--blue)}
+.job .lead{margin:0 0 10px;color:var(--mute)}
+.clients{margin-top:18px;display:grid;gap:14px}
+.client{background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.client h4{margin:0 0 6px;font:600 16px/1.3 Inter,system-ui,sans-serif;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px}
+.client h4 span{font-weight:400;font-size:13.5px;color:var(--mute)}
+.client ul{font-size:15px}
 @media(max-width:640px){.job{grid-template-columns:minmax(0,1fr);gap:10px}}
 </style>
 <section id="experience" class="band">
   <div class="wrap">
     <h2>Experience</h2>
-    <p class="note" style="margin-top:10px">Draft from public profiles. Dates and LinkedIn details still to confirm.</p>
     <div class="tl">
       <div class="job">
-        <div><h3>LiveScore Group</h3><div class="role">Data Analyst</div><div class="when">Start date to add - present</div></div>
+        <div><h3>LiveScore Group</h3><div class="role">Data Analyst</div><div class="when">Mar 2026 - Present · London</div></div>
         <ul>
           <li>Build and maintain Tableau dashboards for promotions, CRM reward journeys and VIP reporting.</li>
           <li>Deliver compliance and integrity reporting used for regulatory and industry lookups.</li>
@@ -218,13 +223,47 @@ nav .links a:hover{color:var(--ink)}
         </ul>
       </div>
       <div class="job">
-        <div><h3>The Information Lab</h3><div class="role">Data Analyst Consultant, The Data School (DS41)</div><div class="when">2023 - end date to add</div></div>
-        <ul>
-          <li>Completed 16 weeks of intensive training in Tableau, Power BI, Alteryx, SQL and Snowflake, then consulted on client placements.</li>
-          <li>Led a team producing a suite of dashboards that Salesforce uses to demonstrate Tableau to industry specialists.</li>
-          <li>Designed a quarterly HR KPI report in Power BI with DAX, saving the client's head of data 32 hours of work a year.</li>
-          <li>Took full ownership of an admissions data project, from data preparation through to Power BI reporting.</li>
-        </ul>
+        <div><h3>The Information Lab</h3><div class="role">Data Analyst Consultant, The Data School</div><div class="when">Aug 2023 - Dec 2025 · London</div></div>
+        <div>
+          <p class="lead">A highly competitive four-month intensive analytics programme, followed by two years of cross-industry consulting at one of the UK's top data analytics consultancies.</p>
+          <ul>
+            <li>Trained in Power BI, Tableau, Alteryx, SQL and Snowflake, plus client management and presenting insights.</li>
+            <li>Led a team producing a suite of dashboards that Salesforce uses to demonstrate Tableau to industry specialists.</li>
+          </ul>
+          <div class="clients">
+            <div class="client">
+              <h4>University of Glasgow <span>Aug 2025 - Dec 2025 · Glasgow</span></h4>
+              <ul>
+                <li>Prepared data in Oracle SQL and built Power BI models for city-level hotspot analysis, targeting recruitment and flagging risks in key student markets.</li>
+                <li>Trained other analysts in Power BI and data storytelling.</li>
+                <li>Produced insight decks with clear stories for senior stakeholders to present.</li>
+              </ul>
+            </div>
+            <div class="client">
+              <h4>Cordavis (CVS Health) <span>Dec 2024 - Aug 2025 · Dublin</span></h4>
+              <ul>
+                <li>Transformed financial invoicing data in SQL Server to analyse the cost of rebates.</li>
+                <li>Automated Finance team reporting with Power BI dashboards, saving processing time on rebate invoices every month.</li>
+                <li>Analysed gross-to-net trends to track pricing margins and potential bids, creating a trusted view of payments.</li>
+              </ul>
+            </div>
+            <div class="client">
+              <h4>Virgin Media O2 <span>Jul 2024 - Dec 2024 · London</span></h4>
+              <ul>
+                <li>Designed and delivered cross-departmental Tableau and data literacy training to 600 employees.</li>
+                <li>Coached hackathons and virtual training programmes to grow self-serve analytics.</li>
+                <li>Built a Tableau dashboard tracking training metrics to drive further data culture projects, and helped teams migrate reports off costly legacy software.</li>
+              </ul>
+            </div>
+            <div class="client">
+              <h4>Red Bull <span>Jan 2024 - Jul 2024 · Salzburg</span></h4>
+              <ul>
+                <li>Built SAP dashboards for a C-suite audience to inform decisions on employee retention and development.</li>
+                <li>Designed and automated quarterly HR KPI reports in Power BI, saving 32 hours of work a year.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -320,18 +359,18 @@ const more = [
   ['London Bus Routes | Distance of Your Route','LondonBusRoutesFindTheDistanceofYourBusRoute/Dashboard1',628]
 ];
 const badges = [
-  ['T','Tableau certified','Certified in Tableau, verified on Credly.'],
-  ['A','Alteryx certified','Certified in Alteryx Designer, verified on Credly.'],
+  ['T','Tableau Certified Data Analyst','Certified in Tableau, verified on Credly.'],
+  ['A','Alteryx Designer Advanced','Advanced certification in Alteryx Designer, verified on Credly.'],
   ['M','Microsoft Power BI Data Analyst Associate','Microsoft certification for Power BI modelling, DAX and reporting.'],
   ['S','Dashboards used by Salesforce','Led a team building a dashboard suite Salesforce uses to demo Tableau to industry specialists.'],
   ['32','32 hours saved a year','Automated a quarterly HR KPI report in Power BI with DAX.'],
-  ['12k','Most viewed viz','Hospital A&E Patient Analysis: 11,983 views and 235 favourites on Tableau Public.']
+  ['600','600 employees trained','Designed and delivered Tableau and data literacy training across Virgin Media O2.']
 ];
 const skills = [
   ['Visualisation',['Tableau','Power BI','Dashboard design','Storytelling']],
-  ['Data and SQL',['SQL','BigQuery','Snowflake','DAX']],
-  ['Pipelines',['Airflow','Cloud Composer','Terraform','Git','APIs']],
-  ['Data prep',['Alteryx','Tableau Prep','Power Query','M code']]
+  ['Data and SQL',['SQL','BigQuery','Snowflake','SQL Server','Oracle SQL','DAX']],
+  ['Pipelines',['Airflow','Cloud Composer','Azure Data Factory','Terraform','Git','APIs']],
+  ['Prep and enablement',['Alteryx','Tableau Prep','Power Query','Training','Stakeholder comms']]
 ];
 const posts = [
   ['Data viz','8 Oct 2023','The Neuroscience of Visualising Data','Why our pattern-seeking brains make good charts work, and what that means for design.','the-neuroscience-of-visualising-data'],
@@ -479,7 +518,7 @@ if (!reduce && window.gsap && window.ScrollTrigger) {
   };
   ['#about h2', '#highlights h2', '#experience h2', '#skills h2', '#blog h2', '#contact h2'].forEach(s => reveal(s, { y: 22 }));
   reveal('#about p'); reveal('.soc'); reveal('.fact', { stagger: .1 }); reveal('.badge', { stagger: .07 });
-  reveal('.job', { stagger: .12 }); reveal('.skills li', { y: 12, stagger: .025 }); reveal('.post', { stagger: .1 });
+  reveal('.job', { stagger: .12 }); reveal('.client', { y: 18, stagger: .08 }); reveal('.skills li', { y: 12, stagger: .025 }); reveal('.post', { stagger: .1 });
   reveal('.more a', { y: 12, stagger: .04 }); reveal('.links2 > *', { y: 14, stagger: .06 }); reveal('.lede', { y: 16 });
 
   // 7. Selected work: on wide screens the section pins and the dashboards slide sideways as you scroll
